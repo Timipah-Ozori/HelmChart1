@@ -65,3 +65,78 @@ Open VScode and Run as Administrator
 
 ![](./img/6.%20Git%20push%20and%20main.png)
 
+
+#  Customize Helm Chart
+
+1. Explore the webapp directory 
+
+
+2. modify values.yaml and save changes 
+
+![](./img/7.%20Edit%20Value%20yaml%20file.png)
+
+
+3. customize templates/deployment.yaml 
+Add a simple request and limit under spec.templates.spec.containers.resources
+
+
+` resources:
+  requests:
+    memory: "128Mi"
+    cpu: "100m"
+  limits:
+    memory: "256Mi"
+    cpu: "200m" `
+
+
+
+![](./img/8.%20edit%20deployment%20yaml.png)
+
+4. commit and push changes 
+
+`git add .`
+
+![](./img/9.%20git%20add.png)
+
+`git commit -m "Customized Helm chart"`
+
+![](./img/10.%20git%20commit.png)
+
+
+`git push `
+
+![](./img/11.%20git%20push.png)
+
+
+#  Deploying your application 
+
+
+1. Install helm 
+
+`helm install my-webapp ./webapp`
+
+
+![](./img/12.%20helm%20install.png)
+
+2.  Check Deployment 
+
+`kubectl get deployments`
+
+![](./img/13,%20Deployment.png)
+
+3. Visit application url 
+
+export POD_NAME=$(kubectl get pods --namespace default -l "app.kubernetes.io/name=webapp,app.kubernetes.io/instance=my-webapp" -o jsonpath="{".items[0].metadata.name"}")
+
+export CONTAINER_PORT=$(kubectl get pod --namespace default $POD_NAME -o jsonpath="{".spec.containers[0].ports[0].containerPort"}")
+
+kubectl --namespace default port-forward $POD_NAME 8081:$CONTAINER_PORT
+Forwarding from 127.0.0.1:8081 -> 80
+Forwarding from [::1]:8081 -> 80 
+
+![](./img/14.%20Connections.png)
+
+4. Access application 
+`Visit http://127.0.0.1:8081`
+
+![](./img/15.%20Website%20accessed.png)
