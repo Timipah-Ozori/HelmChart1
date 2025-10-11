@@ -140,3 +140,51 @@ Forwarding from [::1]:8081 -> 80
 `Visit http://127.0.0.1:8081`
 
 ![](./img/15.%20Website%20accessed.png)
+
+# Integrating Helm with Jenkins
+
+1. Jenkins already installed on system
+
+
+![](./img/Jenkins.png)
+
+
+2. Determine Helm Binary Path
+
+
+![](./img/16.%20Helm%20path.png)
+
+3. Create a Jenkins Pipeline Job 
+
+
+![](./img/Jenkins%20new%20pipeline.png)
+
+![](./img/17.%20Trigger.png)
+
+4. Pipeline Script 
+
+![](./img/18.%20pipeline%20script.png)
+
+5. Update Helm Chart and Trigger Jenkins Pipeline 
+
+![](./img/19.%20Value%20yaml%20edit.png)
+
+![](./img/19.%20deployment%20yaml%20new.png)
+
+6. Commit and push changes 
+
+![](./img/20.%20Git%20add,%20commit%20and%20push.png) 
+
+7. Jenkins Pipeline Trigger
+
+
+![](./img/21.%20build%20done%201.png)
+
+
+![](./img/21.%20build%20done%202.png)
+
+
+![](./img/21.%20build%20done%203.png)
+
+
+!
